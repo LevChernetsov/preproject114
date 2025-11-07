@@ -29,13 +29,7 @@ public class UserServiceTest {
 
     @Before
     public void setUp() {
-        // Создаем SessionFactory для Hibernate
-        sessionFactory = new Configuration()
-                .configure() // Загружаем настройки из hibernate.cfg.xml
-                .buildSessionFactory();
-
-        // Создаем сессию
-        Session session = sessionFactory.openSession();
+        Session session = Util.getSessionFactory().openSession();
 
         // Создаем экземпляр UserDao с использованием Hibernate
         userDao = new UserDaoHibernateImpl(session);

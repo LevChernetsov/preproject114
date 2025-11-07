@@ -16,18 +16,12 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
-import static jm.task.core.jdbc.util.Util.sessionFactory;
-
 public class Main {
     public static void main(String[] args) {
-        SessionFactory sessionFactory = null;
-        try {
-            sessionFactory = new Configuration()
-                    .configure() // Загружаем настройки из hibernate.cfg.xml
-                    .buildSessionFactory();
 
-            // Создаем сессию
-            Session session = sessionFactory.openSession();
+        try {
+            Session session = Util.getSessionFactory().openSession();
+
 
             // Создаем экземпляр UserDao с использованием Hibernate
             UserDao userDao = new UserDaoHibernateImpl(session);

@@ -82,6 +82,7 @@ public class UserDaoHibernateImpl implements UserDao {
 
     @Override
     public List getAllUsers() {
+
         return session.createQuery("FROM User").list();
     }
 
